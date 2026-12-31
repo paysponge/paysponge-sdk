@@ -1,25 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { logSuccess, logInfo, note } = vi.hoisted(() => ({
-  logSuccess: vi.fn(),
-  logInfo: vi.fn(),
-  note: vi.fn(),
-}));
-
 vi.mock("@clack/prompts", () => ({
   log: {
-    success: logSuccess,
-    info: logInfo,
+    success: vi.fn(),
+    info: vi.fn(),
     warn: vi.fn(),
     error: vi.fn(),
     message: vi.fn(),
     step: vi.fn(),
   },
-  note,
+  note: vi.fn(),
 }));
 
+import { log, note } from "@clack/prompts";
 import { displayToolResult } from "../src/cli.js";
 import { TOOL_DEFINITIONS } from "../src/tools/definitions.js";
+
+const { success: logSuccess, info: logInfo } = log;
 
 describe("CLI renderer", () => {
   beforeEach(() => {
