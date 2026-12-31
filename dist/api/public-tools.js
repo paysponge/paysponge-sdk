@@ -198,15 +198,6 @@ export class PublicToolsApi {
             refresh: options.refresh === undefined ? undefined : String(Boolean(options.refresh)),
         });
     }
-    async onboardSpongeCard(options = {}) {
-        return this.http.post("/api/sponge-card/onboard", options);
-    }
-    async acceptSpongeCardTerms(options) {
-        return this.http.post("/api/sponge-card/terms", options);
-    }
-    async createSpongeCard(options) {
-        return this.http.post("/api/sponge-card/create-card", options);
-    }
     async getSpongeCardDetails(options = {}) {
         return this.http.get("/api/sponge-card/details", {
             agentId: options.agentId,

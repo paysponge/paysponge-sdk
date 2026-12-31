@@ -53,7 +53,6 @@ import type {
   PostApiBridgeFiatLiquidationAddressesRequest,
   PostApiBridgeFiatTransferTemplatesRequest,
   PostApiBridgeFiatTransfersRequest,
-  PostApiCardAccessRequestsRequest,
   PostApiCardUsageRequest,
   PostApiCardsRequest,
   PostApiChatMessagesRequest,
@@ -195,8 +194,6 @@ import {
     PostApiBridgeFiatTransferTemplatesRequestToJSON,
     PostApiBridgeFiatTransfersRequestFromJSON,
     PostApiBridgeFiatTransfersRequestToJSON,
-    PostApiCardAccessRequestsRequestFromJSON,
-    PostApiCardAccessRequestsRequestToJSON,
     PostApiCardUsageRequestFromJSON,
     PostApiCardUsageRequestToJSON,
     PostApiCardsRequestFromJSON,
@@ -976,10 +973,6 @@ export interface DefaultApiPostApiBridgeFiatTransfersByTransferIdRetryFundingReq
 
 export interface DefaultApiPostApiBridgeFiatWalletsByWalletIdVirtualAccountRequest {
     walletId: string;
-}
-
-export interface DefaultApiPostApiCardAccessRequestsOperationRequest {
-    postApiCardAccessRequestsRequest: PostApiCardAccessRequestsRequest;
 }
 
 export interface DefaultApiPostApiCardUsageOperationRequest {
@@ -4912,27 +4905,6 @@ export interface DefaultApiInterface {
     /**
      */
     postApiBridgeFiatWalletsByWalletIdVirtualAccount(requestParameters: DefaultApiPostApiBridgeFiatWalletsByWalletIdVirtualAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
-
-    /**
-     * Creates request options for postApiCardAccessRequests without sending the request
-     * @param {PostApiCardAccessRequestsRequest} postApiCardAccessRequestsRequest 
-     * @throws {RequiredError}
-     * @memberof DefaultApiInterface
-     */
-    postApiCardAccessRequestsRequestOpts(requestParameters: DefaultApiPostApiCardAccessRequestsOperationRequest): Promise<runtime.RequestOpts>;
-
-    /**
-     * 
-     * @param {PostApiCardAccessRequestsRequest} postApiCardAccessRequestsRequest 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof DefaultApiInterface
-     */
-    postApiCardAccessRequestsRaw(requestParameters: DefaultApiPostApiCardAccessRequestsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
-
-    /**
-     */
-    postApiCardAccessRequests(requestParameters: DefaultApiPostApiCardAccessRequestsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 
     /**
      * Creates request options for postApiCardUsage without sending the request
@@ -13957,50 +13929,6 @@ export class DefaultApi extends runtime.BaseAPI implements DefaultApiInterface {
      */
     async postApiBridgeFiatWalletsByWalletIdVirtualAccount(requestParameters: DefaultApiPostApiBridgeFiatWalletsByWalletIdVirtualAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.postApiBridgeFiatWalletsByWalletIdVirtualAccountRaw(requestParameters, initOverrides);
-    }
-
-    /**
-     * Creates request options for postApiCardAccessRequests without sending the request
-     */
-    async postApiCardAccessRequestsRequestOpts(requestParameters: DefaultApiPostApiCardAccessRequestsOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['postApiCardAccessRequestsRequest'] == null) {
-            throw new runtime.RequiredError(
-                'postApiCardAccessRequestsRequest',
-                'Required parameter "postApiCardAccessRequestsRequest" was null or undefined when calling postApiCardAccessRequests().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/api/card-access-requests/`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: PostApiCardAccessRequestsRequestToJSON(requestParameters['postApiCardAccessRequestsRequest']),
-        };
-    }
-
-    /**
-     */
-    async postApiCardAccessRequestsRaw(requestParameters: DefaultApiPostApiCardAccessRequestsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.postApiCardAccessRequestsRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     */
-    async postApiCardAccessRequests(requestParameters: DefaultApiPostApiCardAccessRequestsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.postApiCardAccessRequestsRaw(requestParameters, initOverrides);
     }
 
     /**

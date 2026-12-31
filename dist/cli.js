@@ -1177,51 +1177,12 @@ function registerCuratedCommands(program, shared) {
             context: opts.context,
         });
     });
-    shared(cardCmd.command("status").description("Show Sponge Card onboarding, card, and balance status"))
+    shared(cardCmd.command("status").description("Show status and balances for an existing Sponge Card account"))
         .option("--refresh", "force-refresh issuer status before returning")
         .option("--no-refresh", "use cached issuer status when available")
         .action(async (opts) => {
         await executeToolCommand(opts, "get_sponge_card_status", {
             refresh: opts.refresh,
-        });
-    });
-    shared(cardCmd.command("onboard").description("Start Sponge Card onboarding or internal KYC verification"))
-        .option("--occupation <occupation>", "occupation or SOC code")
-        .option("--redirect-uri <url>", "redirect URL after KYC completion")
-        .option("--accept-all", "set all required Sponge Card consent acknowledgements to true")
-        .option("--e-sign-consent", "accept E-Sign Consent")
-        .option("--account-opening-privacy-notice", "accept Account Opening Privacy Notice; required for US KYC")
-        .option("--sponge-card-terms", "accept Sponge Card terms and issuer privacy policy")
-        .option("--information-certification", "certify KYC information is accurate")
-        .option("--unauthorized-solicitation-acknowledgement", "acknowledge application is not unauthorized solicitation")
-        .action(async (opts) => {
-        await executeToolCommand(opts, "onboard_sponge_card", {
-            occupation: opts.occupation,
-            redirect_uri: opts.redirectUri,
-            ...spongeCardConsentInput(opts),
-        });
-    });
-    shared(cardCmd.command("terms").description("Accept Sponge Card terms for an existing application"))
-        .option("--accept-all", "set all required Sponge Card consent acknowledgements to true")
-        .option("--e-sign-consent", "accept E-Sign Consent")
-        .option("--account-opening-privacy-notice", "accept Account Opening Privacy Notice; required for US KYC")
-        .option("--sponge-card-terms", "accept Sponge Card terms and issuer privacy policy")
-        .option("--information-certification", "certify KYC information is accurate")
-        .option("--unauthorized-solicitation-acknowledgement", "acknowledge application is not unauthorized solicitation")
-        .action(async (opts) => {
-        await executeToolCommand(opts, "accept_sponge_card_terms", spongeCardConsentInput(opts));
-    });
-    shared(cardCmd.command("create").description("Create a Sponge Card after approval and consent"))
-        .requiredOption("--billing-address <json>", "billing address JSON with line1, city, region, postal_code, country_code")
-        .requiredOption("--email <email>", "contact email")
-        .requiredOption("--phone <phone>", "contact phone")
-        .option("--shipping-address <json>", "optional shipping address JSON", parseJsonObject)
-        .action(async (opts) => {
-        await executeToolCommand(opts, "create_sponge_card", {
-            billing: parseJsonObject(String(opts.billingAddress)),
-            email: opts.email,
-            phone: opts.phone,
-            shipping: opts.shippingAddress,
         });
     });
     shared(cardCmd.command("details").description("Fetch encrypted Sponge Card PAN/CVC and spending power"))
@@ -1840,16 +1801,6 @@ function parseJsonObject(value) {
         throw new Error("Expected a JSON object");
     }
     return parsed;
-}
-function spongeCardConsentInput(opts) {
-    const acceptAll = Boolean(opts.acceptAll);
-    return {
-        e_sign_consent: acceptAll || Boolean(opts.eSignConsent),
-        account_opening_privacy_notice: acceptAll || Boolean(opts.accountOpeningPrivacyNotice),
-        sponge_card_terms: acceptAll || Boolean(opts.spongeCardTerms),
-        information_certification: acceptAll || Boolean(opts.informationCertification),
-        unauthorized_solicitation_acknowledgement: acceptAll || Boolean(opts.unauthorizedSolicitationAcknowledgement),
-    };
 }
 function skillRefreshPrompt() {
     return `If this agent has an older Sponge skill installed, redownload ${WALLET_SKILL_URL} so it knows ${WALLET_SKILL_NAME} v${WALLET_SKILL_VERSION}.`;

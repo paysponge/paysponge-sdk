@@ -394,31 +394,6 @@ export class ToolExecutor {
                 return this.http.get("/api/sponge-card/status", {
                     refresh: args.refresh === undefined ? undefined : String(Boolean(args.refresh)),
                 });
-            case "onboard_sponge_card":
-                return this.http.post("/api/sponge-card/onboard", {
-                    occupation: args.occupation,
-                    redirect_uri: args.redirect_uri,
-                    e_sign_consent: args.e_sign_consent,
-                    account_opening_privacy_notice: args.account_opening_privacy_notice,
-                    sponge_card_terms: args.sponge_card_terms,
-                    information_certification: args.information_certification,
-                    unauthorized_solicitation_acknowledgement: args.unauthorized_solicitation_acknowledgement,
-                });
-            case "accept_sponge_card_terms":
-                return this.http.post("/api/sponge-card/terms", {
-                    e_sign_consent: args.e_sign_consent,
-                    account_opening_privacy_notice: args.account_opening_privacy_notice,
-                    sponge_card_terms: args.sponge_card_terms,
-                    information_certification: args.information_certification,
-                    unauthorized_solicitation_acknowledgement: args.unauthorized_solicitation_acknowledgement,
-                });
-            case "create_sponge_card":
-                return this.http.post("/api/sponge-card/create-card", {
-                    billing: args.billing,
-                    email: args.email,
-                    phone: args.phone,
-                    shipping: args.shipping,
-                });
             case "get_sponge_card_details":
                 return this.http.get("/api/sponge-card/details", {});
             case "fund_sponge_card":

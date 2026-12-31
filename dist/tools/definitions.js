@@ -1362,8 +1362,8 @@ export const TOOL_DEFINITIONS = [
     },
     {
         name: "get_sponge_card_status",
-        description: "Get the user's Sponge Card onboarding, consent, card, and balance status. " +
-            "Use this before onboarding, terms acceptance, card creation, funding, withdrawal, or card-detail retrieval. " +
+        description: "Get status and balances for an existing Sponge Card account. " +
+            "Use this before funding, withdrawal, or card-detail retrieval. " +
             "Card balance amounts include explicit cent fields and formatted USD display fields, e.g. spending_power_cents=250 means spending_power_display='$2.50'.",
         input_schema: {
             type: "object",
@@ -1378,123 +1378,13 @@ export const TOOL_DEFINITIONS = [
         cli_output: fieldsOutput([
             { key: "onboarded", label: "Onboarded" },
             { key: "environment", label: "Environment" },
-            { key: "ready_for_card_creation", label: "Ready for card creation" },
-            { key: ["customer", "application_status"], label: "Application status" },
-            { key: ["balances", "spending_power_display"], label: "Spending power" },
-            { key: ["balances", "credit_limit_display"], label: "Credit limit" },
-            { key: ["balances", "pending_charges_display"], label: "Pending charges" },
-            { key: ["balances", "posted_charges_display"], label: "Posted charges" },
-            { key: ["balances", "balance_due_display"], label: "Balance due" },
-            { key: "completion_link_url", label: "Completion link" },
-            { key: "message", label: "Message" },
+            { key: "customer.application_status", label: "Application status" },
+            { key: "balances.spending_power_display", label: "Spending power" },
+            { key: "balances.credit_limit_display", label: "Credit limit" },
+            { key: "balances.pending_charges_display", label: "Pending charges" },
+            { key: "balances.posted_charges_display", label: "Posted charges" },
+            { key: "balances.balance_due_display", label: "Balance due" },
         ], "Sponge Card status"),
-    },
-    {
-        name: "onboard_sponge_card",
-        description: "Start Sponge Card onboarding for the authenticated user, returning a KYC verification link first when internal KYC is missing, and record Sponge consent acknowledgements. " +
-            "The issuer environment is determined by API key mode. Call get_sponge_card_status afterwards to check approval.",
-        input_schema: {
-            type: "object",
-            properties: {
-                redirect_uri: {
-                    type: "string",
-                    description: "URL to redirect to after KYC completion.",
-                },
-                occupation: { type: "string", description: "Occupation or SOC code." },
-                e_sign_consent: { type: "boolean", description: "Must be true: user accepts the E-Sign Consent." },
-                account_opening_privacy_notice: {
-                    type: "boolean",
-                    description: "Required for US KYC: user accepts the Account Opening Privacy Notice.",
-                },
-                sponge_card_terms: {
-                    type: "boolean",
-                    description: "Must be true: user accepts Sponge Card terms and issuer privacy policy.",
-                },
-                information_certification: {
-                    type: "boolean",
-                    description: "Must be true: user certifies KYC information is accurate.",
-                },
-                unauthorized_solicitation_acknowledgement: {
-                    type: "boolean",
-                    description: "Must be true: user acknowledges applying is not unauthorized solicitation.",
-                },
-            },
-            required: [],
-        },
-        cli_output: fieldsOutput([
-            { key: "submitted_application", label: "Submitted application" },
-            { key: "environment", label: "Environment" },
-            { key: "ready_for_card_creation", label: "Ready for card creation" },
-            { key: "kyc_url", label: "KYC URL" },
-            { key: "message", label: "Message" },
-        ], "Sponge Card onboarding"),
-    },
-    {
-        name: "accept_sponge_card_terms",
-        description: "Record Sponge Card consent acknowledgements for an existing application. " +
-            "Use this when get_sponge_card_status says the application is approved but Sponge consent is missing.",
-        input_schema: {
-            type: "object",
-            properties: {
-                e_sign_consent: { type: "boolean", description: "Must be true: user accepts the E-Sign Consent." },
-                account_opening_privacy_notice: {
-                    type: "boolean",
-                    description: "Required for US KYC: user accepts the Account Opening Privacy Notice.",
-                },
-                sponge_card_terms: {
-                    type: "boolean",
-                    description: "Must be true: user accepts Sponge Card terms and issuer privacy policy.",
-                },
-                information_certification: {
-                    type: "boolean",
-                    description: "Must be true: user certifies KYC information is accurate.",
-                },
-                unauthorized_solicitation_acknowledgement: {
-                    type: "boolean",
-                    description: "Must be true: user acknowledges applying is not unauthorized solicitation.",
-                },
-            },
-            required: [
-                "e_sign_consent",
-                "sponge_card_terms",
-                "information_certification",
-                "unauthorized_solicitation_acknowledgement",
-            ],
-        },
-        cli_output: fieldsOutput([
-            { key: "environment", label: "Environment" },
-            { key: "ready_for_card_creation", label: "Ready for card creation" },
-            { key: "message", label: "Message" },
-        ], "Sponge Card terms"),
-    },
-    {
-        name: "create_sponge_card",
-        description: "Create the user's Sponge Card after issuer approval and Sponge consent. " +
-            "If a card already exists for the environment, the API returns the existing card instead of issuing a duplicate.",
-        input_schema: {
-            type: "object",
-            properties: {
-                billing: {
-                    type: "object",
-                    description: "Billing address: line1, optional line2, city, region, postal_code, country_code.",
-                },
-                email: { type: "string", description: "Contact email to store with the card." },
-                phone: { type: "string", description: "Contact phone to store with the card." },
-                shipping: {
-                    type: "object",
-                    description: "Optional shipping address. Same address fields as billing, plus optional first_name and last_name.",
-                },
-            },
-            required: ["billing", "email", "phone"],
-        },
-        cli_output: fieldsOutput([
-            { key: "created", label: "Created" },
-            { key: "environment", label: "Environment" },
-            { key: ["card", "id"], label: "Card ID" },
-            { key: ["card", "status"], label: "Status" },
-            { key: ["card", "last4"], label: "Last 4" },
-            { key: "message", label: "Message" },
-        ], "Sponge Card"),
     },
     {
         name: "get_sponge_card_details",

@@ -291,48 +291,6 @@ export interface SpongeCardStatusOptions {
   agentId?: string;
 }
 
-export interface SpongeCardOnboardOptions {
-  occupation?: string;
-  redirect_uri?: string;
-  e_sign_consent?: boolean;
-  account_opening_privacy_notice?: boolean;
-  sponge_card_terms?: boolean;
-  information_certification?: boolean;
-  unauthorized_solicitation_acknowledgement?: boolean;
-  agentId?: string;
-}
-
-export interface SpongeCardTermsOptions {
-  e_sign_consent: boolean;
-  account_opening_privacy_notice?: boolean;
-  sponge_card_terms: boolean;
-  information_certification: boolean;
-  unauthorized_solicitation_acknowledgement: boolean;
-  agentId?: string;
-}
-
-export interface SpongeCardAddress {
-  line1: string;
-  line2?: string;
-  city: string;
-  region: string;
-  postal_code: string;
-  country_code: string;
-}
-
-export interface SpongeCardShippingAddress extends SpongeCardAddress {
-  first_name?: string;
-  last_name?: string;
-}
-
-export interface CreateSpongeCardOptions {
-  billing: SpongeCardAddress;
-  email: string;
-  phone: string;
-  shipping?: SpongeCardShippingAddress;
-  agentId?: string;
-}
-
 export interface SpongeCardAmountOptions {
   amount: string;
   chain?: string;
@@ -606,18 +564,6 @@ export class PublicToolsApi {
       agentId: options.agentId,
       refresh: options.refresh === undefined ? undefined : String(Boolean(options.refresh)),
     });
-  }
-
-  async onboardSpongeCard(options: SpongeCardOnboardOptions = {}): Promise<unknown> {
-    return this.http.post<unknown>("/api/sponge-card/onboard", options);
-  }
-
-  async acceptSpongeCardTerms(options: SpongeCardTermsOptions): Promise<unknown> {
-    return this.http.post<unknown>("/api/sponge-card/terms", options);
-  }
-
-  async createSpongeCard(options: CreateSpongeCardOptions): Promise<unknown> {
-    return this.http.post<unknown>("/api/sponge-card/create-card", options);
   }
 
   async getSpongeCardDetails(options: { agentId?: string } = {}): Promise<unknown> {

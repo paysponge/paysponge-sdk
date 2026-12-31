@@ -28,15 +28,12 @@ import {
   PublicToolsApi,
   type AddLinkPaymentMethodOptions,
   type CreateLinkPaymentCredentialOptions,
-  type CreateSpongeCardOptions,
   type GetCardOptions,
   type IssueVirtualCardOptions,
   type MppSessionRequestOptions,
   type ReportCardUsageOptions,
   type SpongeCardAmountOptions,
-  type SpongeCardOnboardOptions,
   type SpongeCardStatusOptions,
-  type SpongeCardTermsOptions,
   type StoreCreditCardOptions,
 } from "./api/public-tools.js";
 
@@ -661,39 +658,12 @@ export class SpongeWallet {
   }
 
   /**
-   * Get Sponge Card onboarding, consent, card, and balance status.
+   * Get status and balances for an existing Sponge Card account.
    */
   async getSpongeCardStatus(
     options: Omit<SpongeCardStatusOptions, "agentId"> = {},
   ): Promise<unknown> {
     return this.publicTools.getSpongeCardStatus(options);
-  }
-
-  /**
-   * Start or continue Sponge Card onboarding.
-   */
-  async onboardSpongeCard(
-    options: Omit<SpongeCardOnboardOptions, "agentId"> = {},
-  ): Promise<unknown> {
-    return this.publicTools.onboardSpongeCard(options);
-  }
-
-  /**
-   * Accept Sponge Card consent acknowledgements for an existing application.
-   */
-  async acceptSpongeCardTerms(
-    options: Omit<SpongeCardTermsOptions, "agentId">,
-  ): Promise<unknown> {
-    return this.publicTools.acceptSpongeCardTerms(options);
-  }
-
-  /**
-   * Create the virtual Sponge Card after onboarding is approved.
-   */
-  async createSpongeCard(
-    options: Omit<CreateSpongeCardOptions, "agentId">,
-  ): Promise<unknown> {
-    return this.publicTools.createSpongeCard(options);
   }
 
   /**

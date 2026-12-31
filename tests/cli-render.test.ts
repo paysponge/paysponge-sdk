@@ -1,15 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const logSuccess = vi.fn();
-const logInfo = vi.fn();
-const logWarn = vi.fn();
-const note = vi.fn();
+const { logSuccess, logInfo, note } = vi.hoisted(() => ({
+  logSuccess: vi.fn(),
+  logInfo: vi.fn(),
+  note: vi.fn(),
+}));
 
 vi.mock("@clack/prompts", () => ({
   log: {
     success: logSuccess,
     info: logInfo,
-    warn: logWarn,
+    warn: vi.fn(),
     error: vi.fn(),
     message: vi.fn(),
     step: vi.fn(),
@@ -99,6 +100,21 @@ describe("CLI renderer", () => {
     );
 
     consoleLog.mockRestore();
+  });
+
+  it("shows Sponge Card balances without legacy signup prompts", () => {
+    const tool = TOOL_DEFINITIONS.find((entry) => entry.name === "get_sponge_card_status");
+
+    displayToolResult(tool!, {
+      customer: { application_status: "approved", completion_link_url: "https://example.com/apply" },
+      balances: { spending_power_display: "$2.50" },
+      ready_for_card_creation: true,
+      completion_link_url: "https://example.com/apply",
+      message: "Start a new application",
+    });
+
+    expect(logInfo).toHaveBeenCalledWith("Application status: approved\nSpending power: $2.50");
+    expect(note).not.toHaveBeenCalled();
   });
 
   it("renders Sponge Card spending power using the formatted USD field", () => {

@@ -288,24 +288,6 @@ describe("PublicToolsApi", () => {
     const api = new PublicToolsApi(http as any);
 
     await api.getSpongeCardStatus({ refresh: false });
-    await api.onboardSpongeCard({ redirect_uri: "https://example.com/return" });
-    await api.acceptSpongeCardTerms({
-      e_sign_consent: true,
-      sponge_card_terms: true,
-      information_certification: true,
-      unauthorized_solicitation_acknowledgement: true,
-    });
-    await api.createSpongeCard({
-      billing: {
-        line1: "123 Main St",
-        city: "San Francisco",
-        region: "CA",
-        postal_code: "94105",
-        country_code: "US",
-      },
-      email: "jane@example.com",
-      phone: "+14155550123",
-    });
     await api.getSpongeCardDetails();
     await api.fundSpongeCard({ amount: "100", chain: "base" });
     await api.withdrawSpongeCard({ amount: "50", chain: "base" });
@@ -314,17 +296,6 @@ describe("PublicToolsApi", () => {
       agentId: undefined,
       refresh: "false",
     });
-    expect(http.post).toHaveBeenCalledWith("/api/sponge-card/onboard", {
-      redirect_uri: "https://example.com/return",
-    });
-    expect(http.post).toHaveBeenCalledWith(
-      "/api/sponge-card/terms",
-      expect.objectContaining({ sponge_card_terms: true }),
-    );
-    expect(http.post).toHaveBeenCalledWith(
-      "/api/sponge-card/create-card",
-      expect.objectContaining({ email: "jane@example.com" }),
-    );
     expect(http.get).toHaveBeenCalledWith("/api/sponge-card/details", {
       agentId: undefined,
     });

@@ -1,5 +1,5 @@
 import { type ConnectOptions, type Chain, type Balance, type TransferOptions, type SendTransactionOptions, type SwapOptions, type TempoSwapOptions, type TransactionResult, type TransactionStatus, type Agent, type CreateAgentOptions, type McpConfig } from "./types/schemas.js";
-import { type AddLinkPaymentMethodOptions, type CreateLinkPaymentCredentialOptions, type CreateSpongeCardOptions, type GetCardOptions, type IssueVirtualCardOptions, type MppSessionRequestOptions, type ReportCardUsageOptions, type SpongeCardAmountOptions, type SpongeCardOnboardOptions, type SpongeCardStatusOptions, type SpongeCardTermsOptions, type StoreCreditCardOptions } from "./api/public-tools.js";
+import { type AddLinkPaymentMethodOptions, type CreateLinkPaymentCredentialOptions, type GetCardOptions, type IssueVirtualCardOptions, type MppSessionRequestOptions, type ReportCardUsageOptions, type SpongeCardAmountOptions, type SpongeCardStatusOptions, type StoreCreditCardOptions } from "./api/public-tools.js";
 /**
  * SpongeWallet - The main SDK client for managing agent wallets
  *
@@ -480,21 +480,9 @@ export declare class SpongeWallet {
      */
     reportCardUsage(options: ReportCardUsageOptions): Promise<unknown>;
     /**
-     * Get Sponge Card onboarding, consent, card, and balance status.
+     * Get status and balances for an existing Sponge Card account.
      */
     getSpongeCardStatus(options?: Omit<SpongeCardStatusOptions, "agentId">): Promise<unknown>;
-    /**
-     * Start or continue Sponge Card onboarding.
-     */
-    onboardSpongeCard(options?: Omit<SpongeCardOnboardOptions, "agentId">): Promise<unknown>;
-    /**
-     * Accept Sponge Card consent acknowledgements for an existing application.
-     */
-    acceptSpongeCardTerms(options: Omit<SpongeCardTermsOptions, "agentId">): Promise<unknown>;
-    /**
-     * Create the virtual Sponge Card after onboarding is approved.
-     */
-    createSpongeCard(options: Omit<CreateSpongeCardOptions, "agentId">): Promise<unknown>;
     /**
      * Fetch encrypted Sponge Card PAN/CVC data and a one-time secret key.
      */

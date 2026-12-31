@@ -45,7 +45,6 @@ export * from './post-api-bridge-fiat-external-accounts-request.js';
 export * from './post-api-bridge-fiat-liquidation-addresses-request.js';
 export * from './post-api-bridge-fiat-transfer-templates-request.js';
 export * from './post-api-bridge-fiat-transfers-request.js';
-export * from './post-api-card-access-requests-request.js';
 export * from './post-api-card-usage-request.js';
 export * from './post-api-cards-request.js';
 export * from './post-api-chat-messages-request.js';

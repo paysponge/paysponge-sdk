@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { HttpClient } from "../src/api/http.js";
 import { ToolExecutor } from "../src/tools/executor.js";
 import { TOOL_DEFINITIONS } from "../src/tools/definitions.js";
 
@@ -432,27 +433,23 @@ describe("ToolExecutor", () => {
     });
   });
 
-  it("routes Sponge Card onboarding to the Persona-first endpoint", async () => {
-    const http = {
-      get: vi.fn(),
-      post: vi.fn().mockResolvedValue({ ok: true }),
-    };
-    const executor = new ToolExecutor(http as any, "agent-1");
+  it.each(["onboard_sponge_card", "accept_sponge_card_terms", "create_sponge_card"])(
+    "does not advertise or dispatch retired tool %s",
+    async (name) => {
+      const http = new HttpClient({ apiKey: "test" });
+      http.get = vi.fn();
+      http.post = vi.fn();
+      const executor = new ToolExecutor(http, "agent-1");
 
-    await executor.execute("onboard_sponge_card", {
-      redirect_uri: "https://app.example/sponge-card/onboard",
-    });
-
-    expect(http.post).toHaveBeenCalledWith("/api/sponge-card/onboard", {
-      occupation: undefined,
-      redirect_uri: "https://app.example/sponge-card/onboard",
-      e_sign_consent: undefined,
-      account_opening_privacy_notice: undefined,
-      sponge_card_terms: undefined,
-      information_certification: undefined,
-      unauthorized_solicitation_acknowledgement: undefined,
-    });
-  });
+      expect(executor.definitions.some((tool) => tool.name === name)).toBe(false);
+      expect(await executor.execute(name, {})).toEqual({
+        status: "error",
+        error: `Unknown tool: ${name}`,
+      });
+      expect(http.post).not.toHaveBeenCalled();
+      expect(http.get).not.toHaveBeenCalled();
+    },
+  );
 
   it("routes add_link_payment_method to agent Link endpoint", async () => {
     const http = {

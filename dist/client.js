@@ -441,28 +441,10 @@ export class SpongeWallet {
         return this.publicTools.reportCardUsage(options);
     }
     /**
-     * Get Sponge Card onboarding, consent, card, and balance status.
+     * Get status and balances for an existing Sponge Card account.
      */
     async getSpongeCardStatus(options = {}) {
         return this.publicTools.getSpongeCardStatus(options);
-    }
-    /**
-     * Start or continue Sponge Card onboarding.
-     */
-    async onboardSpongeCard(options = {}) {
-        return this.publicTools.onboardSpongeCard(options);
-    }
-    /**
-     * Accept Sponge Card consent acknowledgements for an existing application.
-     */
-    async acceptSpongeCardTerms(options) {
-        return this.publicTools.acceptSpongeCardTerms(options);
-    }
-    /**
-     * Create the virtual Sponge Card after onboarding is approved.
-     */
-    async createSpongeCard(options) {
-        return this.publicTools.createSpongeCard(options);
     }
     /**
      * Fetch encrypted Sponge Card PAN/CVC data and a one-time secret key.

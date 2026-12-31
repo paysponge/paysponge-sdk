@@ -220,43 +220,6 @@ export interface SpongeCardStatusOptions {
     refresh?: boolean;
     agentId?: string;
 }
-export interface SpongeCardOnboardOptions {
-    occupation?: string;
-    redirect_uri?: string;
-    e_sign_consent?: boolean;
-    account_opening_privacy_notice?: boolean;
-    sponge_card_terms?: boolean;
-    information_certification?: boolean;
-    unauthorized_solicitation_acknowledgement?: boolean;
-    agentId?: string;
-}
-export interface SpongeCardTermsOptions {
-    e_sign_consent: boolean;
-    account_opening_privacy_notice?: boolean;
-    sponge_card_terms: boolean;
-    information_certification: boolean;
-    unauthorized_solicitation_acknowledgement: boolean;
-    agentId?: string;
-}
-export interface SpongeCardAddress {
-    line1: string;
-    line2?: string;
-    city: string;
-    region: string;
-    postal_code: string;
-    country_code: string;
-}
-export interface SpongeCardShippingAddress extends SpongeCardAddress {
-    first_name?: string;
-    last_name?: string;
-}
-export interface CreateSpongeCardOptions {
-    billing: SpongeCardAddress;
-    email: string;
-    phone: string;
-    shipping?: SpongeCardShippingAddress;
-    agentId?: string;
-}
 export interface SpongeCardAmountOptions {
     amount: string;
     chain?: string;
@@ -302,9 +265,6 @@ export declare class PublicToolsApi {
     issueVirtualCard(options: IssueVirtualCardOptions): Promise<unknown>;
     reportCardUsage(options: ReportCardUsageOptions): Promise<unknown>;
     getSpongeCardStatus(options?: SpongeCardStatusOptions): Promise<unknown>;
-    onboardSpongeCard(options?: SpongeCardOnboardOptions): Promise<unknown>;
-    acceptSpongeCardTerms(options: SpongeCardTermsOptions): Promise<unknown>;
-    createSpongeCard(options: CreateSpongeCardOptions): Promise<unknown>;
     getSpongeCardDetails(options?: {
         agentId?: string;
     }): Promise<unknown>;

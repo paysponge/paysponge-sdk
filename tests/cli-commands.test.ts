@@ -78,6 +78,20 @@ describe("CLI command tree", () => {
     expect(commandNames(advanced!)).toContain("generate-siwe");
   });
 
+  it("keeps card management available without Sponge Card signup commands", () => {
+    const program = buildCliProgram();
+    const card = commandNames(program.commands.find((entry) => entry.name() === "card")!);
+    const advanced = commandNames(program.commands.find((entry) => entry.name() === "advanced")!);
+
+    expect(card).toEqual(expect.arrayContaining(["store", "add", "virtual", "link", "withdraw"]));
+    for (const command of ["onboard", "terms", "create"]) {
+      expect(card).not.toContain(command);
+    }
+    for (const command of ["onboard-sponge-card", "accept-sponge-card-terms", "create-sponge-card"]) {
+      expect(advanced).not.toContain(command);
+    }
+  });
+
   it("exposes discovery commands under pay", () => {
     const program = buildCliProgram();
     const pay = program.commands.find((entry) => entry.name() === "pay");
