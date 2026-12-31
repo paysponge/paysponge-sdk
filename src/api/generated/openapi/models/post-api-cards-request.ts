@@ -21,10 +21,10 @@ import { mapValues } from '../runtime.js';
 export interface PostApiCardsRequest {
     /**
      * 
-     * @type {PostApiCardsRequestCardTypeEnum}
+     * @type {string}
      * @memberof PostApiCardsRequest
      */
-    card_type?: PostApiCardsRequestCardTypeEnum;
+    card_type?: string;
     /**
      * 
      * @type {string}
@@ -62,17 +62,6 @@ export interface PostApiCardsRequest {
      */
     agentId?: string;
 }
-
-
-/**
- * @export
- */
-export const PostApiCardsRequestCardTypeEnum = {
-    SpongeCard: 'sponge_card',
-    StoredCard: 'stored_card'
-} as const;
-export type PostApiCardsRequestCardTypeEnum = typeof PostApiCardsRequestCardTypeEnum[keyof typeof PostApiCardsRequestCardTypeEnum];
-
 
 /**
  * Check if a given object implements the PostApiCardsRequest interface.

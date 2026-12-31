@@ -26,6 +26,12 @@ export interface PostApiOauthDeviceApproveRequest {
      * @type {string}
      * @memberof PostApiOauthDeviceApproveRequest
      */
+    deviceCode?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof PostApiOauthDeviceApproveRequest
+     */
     agentId?: string;
     /**
      *
@@ -39,12 +45,6 @@ export interface PostApiOauthDeviceApproveRequest {
      * @memberof PostApiOauthDeviceApproveRequest
      */
     newAgentName?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof PostApiOauthDeviceApproveRequest
-     */
-    tweetUrl?: string;
 }
 /**
  * Check if a given object implements the PostApiOauthDeviceApproveRequest interface.

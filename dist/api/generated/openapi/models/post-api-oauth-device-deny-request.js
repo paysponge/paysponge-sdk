@@ -28,6 +28,7 @@ export function PostApiOauthDeviceDenyRequestFromJSONTyped(json, ignoreDiscrimin
     }
     return {
         'userCode': json['userCode'],
+        'deviceCode': json['deviceCode'] == null ? undefined : json['deviceCode'],
     };
 }
 export function PostApiOauthDeviceDenyRequestToJSON(json) {
@@ -39,6 +40,7 @@ export function PostApiOauthDeviceDenyRequestToJSONTyped(value, ignoreDiscrimina
     }
     return {
         'userCode': value['userCode'],
+        'deviceCode': value['deviceCode'],
     };
 }
 //# sourceMappingURL=post-api-oauth-device-deny-request.js.map

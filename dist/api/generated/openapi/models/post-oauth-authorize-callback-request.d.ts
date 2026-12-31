@@ -62,7 +62,7 @@ export interface PostOauthAuthorizeCallbackRequest {
      * @type {string}
      * @memberof PostOauthAuthorizeCallbackRequest
      */
-    user_id: string;
+    user_id?: string;
     /**
      *
      * @type {string}

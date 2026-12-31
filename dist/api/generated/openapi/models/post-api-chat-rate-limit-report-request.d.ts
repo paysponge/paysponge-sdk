@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { PostApiChatRateLimitReportRequestInputTokens } from './post-api-chat-rate-limit-report-request-input-tokens.js';
 /**
  *
  * @export
@@ -17,16 +18,16 @@
 export interface PostApiChatRateLimitReportRequest {
     /**
      *
-     * @type {number}
+     * @type {PostApiChatRateLimitReportRequestInputTokens}
      * @memberof PostApiChatRateLimitReportRequest
      */
-    inputTokens: number;
+    inputTokens: PostApiChatRateLimitReportRequestInputTokens;
     /**
      *
-     * @type {number}
+     * @type {PostApiChatRateLimitReportRequestInputTokens}
      * @memberof PostApiChatRateLimitReportRequest
      */
-    outputTokens: number;
+    outputTokens: PostApiChatRateLimitReportRequestInputTokens;
 }
 /**
  * Check if a given object implements the PostApiChatRateLimitReportRequest interface.

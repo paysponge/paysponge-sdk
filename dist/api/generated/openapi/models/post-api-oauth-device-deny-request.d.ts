@@ -21,6 +21,12 @@ export interface PostApiOauthDeviceDenyRequest {
      * @memberof PostApiOauthDeviceDenyRequest
      */
     userCode: string;
+    /**
+     *
+     * @type {string}
+     * @memberof PostApiOauthDeviceDenyRequest
+     */
+    deviceCode?: string;
 }
 /**
  * Check if a given object implements the PostApiOauthDeviceDenyRequest interface.

@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { PostApiChatRateLimitReportRequestInputTokens } from './post-api-chat-rate-limit-report-request-input-tokens.js';
+import {
+    PostApiChatRateLimitReportRequestInputTokensFromJSON,
+    PostApiChatRateLimitReportRequestInputTokensFromJSONTyped,
+    PostApiChatRateLimitReportRequestInputTokensToJSON,
+    PostApiChatRateLimitReportRequestInputTokensToJSONTyped,
+} from './post-api-chat-rate-limit-report-request-input-tokens.js';
+
 /**
  * 
  * @export
@@ -21,16 +29,16 @@ import { mapValues } from '../runtime.js';
 export interface PostApiChatRateLimitReportRequest {
     /**
      * 
-     * @type {number}
+     * @type {PostApiChatRateLimitReportRequestInputTokens}
      * @memberof PostApiChatRateLimitReportRequest
      */
-    inputTokens: number;
+    inputTokens: PostApiChatRateLimitReportRequestInputTokens;
     /**
      * 
-     * @type {number}
+     * @type {PostApiChatRateLimitReportRequestInputTokens}
      * @memberof PostApiChatRateLimitReportRequest
      */
-    outputTokens: number;
+    outputTokens: PostApiChatRateLimitReportRequestInputTokens;
 }
 
 /**
@@ -52,8 +60,8 @@ export function PostApiChatRateLimitReportRequestFromJSONTyped(json: any, ignore
     }
     return {
         
-        'inputTokens': json['inputTokens'],
-        'outputTokens': json['outputTokens'],
+        'inputTokens': PostApiChatRateLimitReportRequestInputTokensFromJSON(json['inputTokens']),
+        'outputTokens': PostApiChatRateLimitReportRequestInputTokensFromJSON(json['outputTokens']),
     };
 }
 
@@ -68,8 +76,8 @@ export function PostApiChatRateLimitReportRequestToJSONTyped(value?: PostApiChat
 
     return {
         
-        'inputTokens': value['inputTokens'],
-        'outputTokens': value['outputTokens'],
+        'inputTokens': PostApiChatRateLimitReportRequestInputTokensToJSON(value['inputTokens']),
+        'outputTokens': PostApiChatRateLimitReportRequestInputTokensToJSON(value['outputTokens']),
     };
 }
 

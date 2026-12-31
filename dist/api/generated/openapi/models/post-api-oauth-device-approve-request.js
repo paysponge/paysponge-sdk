@@ -28,10 +28,10 @@ export function PostApiOauthDeviceApproveRequestFromJSONTyped(json, ignoreDiscri
     }
     return {
         'userCode': json['userCode'],
+        'deviceCode': json['deviceCode'] == null ? undefined : json['deviceCode'],
         'agentId': json['agentId'] == null ? undefined : json['agentId'],
         'createNewAgent': json['createNewAgent'] == null ? undefined : json['createNewAgent'],
         'newAgentName': json['newAgentName'] == null ? undefined : json['newAgentName'],
-        'tweetUrl': json['tweetUrl'] == null ? undefined : json['tweetUrl'],
     };
 }
 export function PostApiOauthDeviceApproveRequestToJSON(json) {
@@ -43,10 +43,10 @@ export function PostApiOauthDeviceApproveRequestToJSONTyped(value, ignoreDiscrim
     }
     return {
         'userCode': value['userCode'],
+        'deviceCode': value['deviceCode'],
         'agentId': value['agentId'],
         'createNewAgent': value['createNewAgent'],
         'newAgentName': value['newAgentName'],
-        'tweetUrl': value['tweetUrl'],
     };
 }
 //# sourceMappingURL=post-api-oauth-device-approve-request.js.map

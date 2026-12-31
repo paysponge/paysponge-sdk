@@ -17,10 +17,10 @@
 export interface PostApiCardsRequest {
     /**
      *
-     * @type {PostApiCardsRequestCardTypeEnum}
+     * @type {string}
      * @memberof PostApiCardsRequest
      */
-    card_type?: PostApiCardsRequestCardTypeEnum;
+    card_type?: string;
     /**
      *
      * @type {string}
@@ -58,14 +58,6 @@ export interface PostApiCardsRequest {
      */
     agentId?: string;
 }
-/**
- * @export
- */
-export declare const PostApiCardsRequestCardTypeEnum: {
-    readonly SpongeCard: "sponge_card";
-    readonly StoredCard: "stored_card";
-};
-export type PostApiCardsRequestCardTypeEnum = typeof PostApiCardsRequestCardTypeEnum[keyof typeof PostApiCardsRequestCardTypeEnum];
 /**
  * Check if a given object implements the PostApiCardsRequest interface.
  */

@@ -11,6 +11,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import { PostApiChatRateLimitReportRequestInputTokensFromJSON, PostApiChatRateLimitReportRequestInputTokensToJSON, } from './post-api-chat-rate-limit-report-request-input-tokens.js';
 /**
  * Check if a given object implements the PostApiChatRateLimitReportRequest interface.
  */
@@ -29,8 +30,8 @@ export function PostApiChatRateLimitReportRequestFromJSONTyped(json, ignoreDiscr
         return json;
     }
     return {
-        'inputTokens': json['inputTokens'],
-        'outputTokens': json['outputTokens'],
+        'inputTokens': PostApiChatRateLimitReportRequestInputTokensFromJSON(json['inputTokens']),
+        'outputTokens': PostApiChatRateLimitReportRequestInputTokensFromJSON(json['outputTokens']),
     };
 }
 export function PostApiChatRateLimitReportRequestToJSON(json) {
@@ -41,8 +42,8 @@ export function PostApiChatRateLimitReportRequestToJSONTyped(value, ignoreDiscri
         return value;
     }
     return {
-        'inputTokens': value['inputTokens'],
-        'outputTokens': value['outputTokens'],
+        'inputTokens': PostApiChatRateLimitReportRequestInputTokensToJSON(value['inputTokens']),
+        'outputTokens': PostApiChatRateLimitReportRequestInputTokensToJSON(value['outputTokens']),
     };
 }
 //# sourceMappingURL=post-api-chat-rate-limit-report-request.js.map

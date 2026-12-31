@@ -70,7 +70,6 @@ export declare const PostApiTransactionsBridgeRequestSourceChainEnum: {
     readonly Polygon: "polygon";
     readonly Monad: "monad";
     readonly Hyperevm: "hyperevm";
-    readonly Hyperliquid: "hyperliquid";
     readonly SolanaDevnet: "solana-devnet";
     readonly BaseSepolia: "base-sepolia";
     readonly Sepolia: "sepolia";
@@ -92,7 +91,6 @@ export declare const PostApiTransactionsBridgeRequestDestinationChainEnum: {
     readonly Polygon: "polygon";
     readonly Monad: "monad";
     readonly Hyperevm: "hyperevm";
-    readonly Hyperliquid: "hyperliquid";
     readonly SolanaDevnet: "solana-devnet";
     readonly BaseSepolia: "base-sepolia";
     readonly Sepolia: "sepolia";

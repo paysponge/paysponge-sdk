@@ -66,7 +66,7 @@ export interface PostOauthAuthorizeCallbackRequest {
      * @type {string}
      * @memberof PostOauthAuthorizeCallbackRequest
      */
-    user_id: string;
+    user_id?: string;
     /**
      * 
      * @type {string}
@@ -82,7 +82,6 @@ export function instanceOfPostOauthAuthorizeCallbackRequest(value: object): valu
     if (!('client_id' in value) || value['client_id'] === undefined) return false;
     if (!('redirect_uri' in value) || value['redirect_uri'] === undefined) return false;
     if (!('code_challenge' in value) || value['code_challenge'] === undefined) return false;
-    if (!('user_id' in value) || value['user_id'] === undefined) return false;
     if (!('agent_id' in value) || value['agent_id'] === undefined) return false;
     return true;
 }
@@ -104,7 +103,7 @@ export function PostOauthAuthorizeCallbackRequestFromJSONTyped(json: any, ignore
         'code_challenge': json['code_challenge'],
         'code_challenge_method': json['code_challenge_method'] == null ? undefined : json['code_challenge_method'],
         'resource': json['resource'] == null ? undefined : json['resource'],
-        'user_id': json['user_id'],
+        'user_id': json['user_id'] == null ? undefined : json['user_id'],
         'agent_id': json['agent_id'],
     };
 }

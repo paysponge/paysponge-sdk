@@ -12,13 +12,6 @@
  * Do not edit the class manually.
  */
 /**
- * @export
- */
-export const PostApiCardsRequestCardTypeEnum = {
-    SpongeCard: 'sponge_card',
-    StoredCard: 'stored_card'
-};
-/**
  * Check if a given object implements the PostApiCardsRequest interface.
  */
 export function instanceOfPostApiCardsRequest(value) {

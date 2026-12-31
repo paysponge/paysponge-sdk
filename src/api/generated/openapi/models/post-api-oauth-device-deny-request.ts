@@ -25,6 +25,12 @@ export interface PostApiOauthDeviceDenyRequest {
      * @memberof PostApiOauthDeviceDenyRequest
      */
     userCode: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof PostApiOauthDeviceDenyRequest
+     */
+    deviceCode?: string;
 }
 
 /**
@@ -46,6 +52,7 @@ export function PostApiOauthDeviceDenyRequestFromJSONTyped(json: any, ignoreDisc
     return {
         
         'userCode': json['userCode'],
+        'deviceCode': json['deviceCode'] == null ? undefined : json['deviceCode'],
     };
 }
 
@@ -61,6 +68,7 @@ export function PostApiOauthDeviceDenyRequestToJSONTyped(value?: PostApiOauthDev
     return {
         
         'userCode': value['userCode'],
+        'deviceCode': value['deviceCode'],
     };
 }
 

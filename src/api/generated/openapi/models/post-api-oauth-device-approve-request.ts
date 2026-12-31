@@ -30,6 +30,12 @@ export interface PostApiOauthDeviceApproveRequest {
      * @type {string}
      * @memberof PostApiOauthDeviceApproveRequest
      */
+    deviceCode?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof PostApiOauthDeviceApproveRequest
+     */
     agentId?: string;
     /**
      * 
@@ -43,12 +49,6 @@ export interface PostApiOauthDeviceApproveRequest {
      * @memberof PostApiOauthDeviceApproveRequest
      */
     newAgentName?: string;
-    /**
-     * 
-     * @type {string}
-     * @memberof PostApiOauthDeviceApproveRequest
-     */
-    tweetUrl?: string;
 }
 
 /**
@@ -70,10 +70,10 @@ export function PostApiOauthDeviceApproveRequestFromJSONTyped(json: any, ignoreD
     return {
         
         'userCode': json['userCode'],
+        'deviceCode': json['deviceCode'] == null ? undefined : json['deviceCode'],
         'agentId': json['agentId'] == null ? undefined : json['agentId'],
         'createNewAgent': json['createNewAgent'] == null ? undefined : json['createNewAgent'],
         'newAgentName': json['newAgentName'] == null ? undefined : json['newAgentName'],
-        'tweetUrl': json['tweetUrl'] == null ? undefined : json['tweetUrl'],
     };
 }
 
@@ -89,10 +89,10 @@ export function PostApiOauthDeviceApproveRequestToJSONTyped(value?: PostApiOauth
     return {
         
         'userCode': value['userCode'],
+        'deviceCode': value['deviceCode'],
         'agentId': value['agentId'],
         'createNewAgent': value['createNewAgent'],
         'newAgentName': value['newAgentName'],
-        'tweetUrl': value['tweetUrl'],
     };
 }
 
